@@ -1,0 +1,74 @@
+# 智能合同审查Agent配置文件
+
+# 日志配置
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/contract_review.log"
+
+# LLM配置
+llm:
+  provider: "openai"  # 支持: openai, anthropic, local
+  api_key: "${OPENAI_API_KEY}"  # 从环境变量读取
+  model: "gpt-4-turbo"
+  temperature: 0.3
+  max_tokens: 2000
+  timeout: 30
+
+# 风险分析器配置
+risk_analyzer:
+  threshold: 60
+  confidence_threshold: 0.7
+  enable_ai_analysis: true
+
+# 规则引擎配置
+rule_engine:
+  risk_weights:
+    critical_clause_missing: 90
+    unbalanced_terms: 80
+    excessive_liability: 85
+    unfair_termination: 75
+    ambiguous_language: 60
+    compliance_issue: 95
+  enable_compliance_check: true
+
+# 合同类型配置
+contract_types:
+  commercial:
+    critical_clauses:
+      - "parties"
+      - "scope_of_work"
+      - "payment_terms"
+      - "delivery_terms"
+      - "warranty"
+      - "liability"
+      - "termination"
+      - "confidentiality"
+      - "governing_law"
+  employment:
+    critical_clauses:
+      - "parties"
+      - "position"
+      - "compensation"
+      - "working_hours"
+      - "benefits"
+      - "termination"
+      - "non-compete"
+      - "confidentiality"
+      - "intellectual_property"
+  nda:
+    critical_clauses:
+      - "parties"
+      - "definition_of_confidential_information"
+      - "obligations"
+      - "exclusions"
+      - "term"
+      - "remedies"
+      - "governing_law"
+
+# 系统配置
+system:
+  max_file_size: 10485760  # 10MB
+  supported_formats: ["txt", "pdf", "docx", "html"]
+  cache_enabled: true
+  cache_ttl: 3600
